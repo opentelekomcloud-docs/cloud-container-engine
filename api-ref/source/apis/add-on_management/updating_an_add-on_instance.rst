@@ -181,7 +181,7 @@ For details about the response parameters, see :ref:`Table 6 <cce_02_0323__respo
 
 .. _cce_02_0323__response_instancespec:
 
-.. table:: **Table 8** Data structure of the spce field
+.. table:: **Table 8** Data structure of the spec field
 
    +---------------------+------------------+-----------------------------------------------------------------------------+
    | Parameter           | Type             | Description                                                                 |

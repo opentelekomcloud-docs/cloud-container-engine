@@ -126,7 +126,7 @@ Add-on Parameters
 
 .. _cce_02_0408__en-us_topic_0000001787887810_table31791231173618:
 
-.. table:: **Table 6** nodeMatchExpresssion node affinity
+.. table:: **Table 6** nodeMatchExpression node affinity
 
    ========= ========= ============ ==================
    Parameter Mandatory Type         Description
@@ -170,7 +170,7 @@ Example Request
            "cluster_version": "v1.23"
          },
          "flavor": {
-           "description": "High avaiable",
+           "description": "High available",
            "is_default": true,
            "name": "HA50",
            "recommend_cluster_flavor_types": ["small"],

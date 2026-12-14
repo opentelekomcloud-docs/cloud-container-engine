@@ -27,6 +27,7 @@ Cluster Management
 -  :ref:`Resetting a Node <resetnode>`
 -  :ref:`Removing a Node <removenode>`
 -  :ref:`Migrating a Node <migratenode>`
+-  :ref:`Migrating a Node In Place <inplacemigrate>`
 -  :ref:`Creating a Node Pool <cce_02_0354>`
 -  :ref:`Querying a Specified Node Pool <cce_02_0355>`
 -  :ref:`Updating a Specified Node Pool <cce_02_0356>`
@@ -60,6 +61,7 @@ Cluster Management
    resetting_a_node
    removing_a_node
    migrating_a_node
+   migrating_a_node_in_place
    creating_a_node_pool
    querying_a_specified_node_pool
    updating_a_specified_node_pool

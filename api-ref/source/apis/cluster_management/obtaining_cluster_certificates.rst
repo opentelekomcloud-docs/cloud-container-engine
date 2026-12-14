@@ -34,7 +34,7 @@ Request
 
 **Request parameters**:
 
-:ref:`Table 2 <cce_02_0248__table538113720514>` and\ :ref:`Table 3 <cce_02_0248__table34052983203655>` describes the request parameters.
+:ref:`Table 2 <cce_02_0248__table538113720514>` and \ :ref:`Table 3 <cce_02_0248__table34052983203655>` describes the request parameters.
 
 .. _cce_02_0248__table538113720514:
 

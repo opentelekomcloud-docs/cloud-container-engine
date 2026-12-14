@@ -126,6 +126,8 @@ Response
    +-----------------------+---------------------------------------------------------------------------------------+---------------------------------------------------------------------------------------------------------------------------------+
    | nodeManagement        | :ref:`NodeManagement <cce_02_0357__response_nodemanagement>` object                   | Node management configuration.                                                                                                  |
    +-----------------------+---------------------------------------------------------------------------------------+---------------------------------------------------------------------------------------------------------------------------------+
+   | extensionScaleGroups  | Array of :ref:`ExtensionScaleGroup <cce_02_0357__table1687312214817>` objects         | Configuration list of the extended scaling groups in a node pool. For details, see the definition of ExtensionScaleGroup.       |
+   +-----------------------+---------------------------------------------------------------------------------------+---------------------------------------------------------------------------------------------------------------------------------+
    | customSecurityGroups  | Array of strings                                                                      | Custom security group settings for a node pool. New nodes scaled out in a node pool can be bound to a specified security group. |
    |                       |                                                                                       |                                                                                                                                 |
    |                       |                                                                                       | -  Specifying no security group ID will add the new nodes to the default security group of the worker nodes.                    |
@@ -428,14 +430,14 @@ Response
    +------------+-----------------------------------------------------------------+---------------------------------+
    | Parameter  | Type                                                            | Description                     |
    +============+=================================================================+=================================+
-   | primaryNic | :ref:`primaryNic <cce_02_0357__response_nicspec>` object        | Description of the primary NIC. |
+   | primaryNic | :ref:`NicSpec <cce_02_0357__response_nicspec>` object           | Description of the primary NIC. |
    +------------+-----------------------------------------------------------------+---------------------------------+
-   | extNics    | Array of :ref:`extNics <cce_02_0357__response_nicspec>` objects | Extension NIC.                  |
+   | extNics    | Array of :ref:`NicSpec <cce_02_0357__response_nicspec>` objects | Extension NIC.                  |
    +------------+-----------------------------------------------------------------+---------------------------------+
 
 .. _cce_02_0357__response_nicspec:
 
-.. table:: **Table 14** Data structure of the primaryNic/extNics field
+.. table:: **Table 14** NicSpec
 
    +-----------+------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
    | Parameter | Type             | Description                                                                                                                                                                                                       |
@@ -676,6 +678,147 @@ Response
    | lvType    | String | LVM write mode. **linear** indicates the linear mode. **striped** indicates the striped mode, in which multiple disks are used to form a strip to improve disk performance. |
    +-----------+--------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
 
+.. _cce_02_0357__table1687312214817:
+
+.. table:: **Table 28** ExtensionScaleGroup
+
+   +-----------+-----------+----------------------------------------------------------------------------+---------------------------------------------------------------------------------------------------------------------------+
+   | Parameter | Mandatory | Type                                                                       | Description                                                                                                               |
+   +===========+===========+============================================================================+===========================================================================================================================+
+   | metadata  | No        | :ref:`ExtensionScaleGroupMetadata <cce_02_0357__table985615342514>` object | Basic information about an extended scaling group                                                                         |
+   +-----------+-----------+----------------------------------------------------------------------------+---------------------------------------------------------------------------------------------------------------------------+
+   | spec      | No        | :ref:`ExtensionScaleGroupSpec <cce_02_0357__table1312714512517>` object    | Configurations of an extended scaling group, which carry different configurations from those of the default scaling group |
+   +-----------+-----------+----------------------------------------------------------------------------+---------------------------------------------------------------------------------------------------------------------------+
+
+.. _cce_02_0357__table985615342514:
+
+.. table:: **Table 29** ExtensionScaleGroupMetadata
+
+   +-----------------+-----------------+-----------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+   | Parameter       | Mandatory       | Type            | Description                                                                                                                                                         |
+   +=================+=================+=================+=====================================================================================================================================================================+
+   | uid             | No              | String          | Definition                                                                                                                                                          |
+   |                 |                 |                 |                                                                                                                                                                     |
+   |                 |                 |                 | Extended scaling group UUID.                                                                                                                                        |
+   |                 |                 |                 |                                                                                                                                                                     |
+   |                 |                 |                 | Constraints                                                                                                                                                         |
+   |                 |                 |                 |                                                                                                                                                                     |
+   |                 |                 |                 | -  The value is automatically generated when the node pool is created. A user-defined value will not take effect.                                                   |
+   |                 |                 |                 | -  If this parameter is specified when a node pool is updated, the specified scaling group is updated.                                                              |
+   |                 |                 |                 | -  If this parameter is not specified when a node pool is updated, the current scaling group will be deleted, and a new scaling group will be created.              |
+   +-----------------+-----------------+-----------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+   | name            | No              | String          | Details:                                                                                                                                                            |
+   |                 |                 |                 |                                                                                                                                                                     |
+   |                 |                 |                 | Name of an extended scaling group                                                                                                                                   |
+   |                 |                 |                 |                                                                                                                                                                     |
+   |                 |                 |                 | Constraints:                                                                                                                                                        |
+   |                 |                 |                 |                                                                                                                                                                     |
+   |                 |                 |                 | The value cannot be default.                                                                                                                                        |
+   |                 |                 |                 |                                                                                                                                                                     |
+   |                 |                 |                 | Options:                                                                                                                                                            |
+   |                 |                 |                 |                                                                                                                                                                     |
+   |                 |                 |                 | Enter 1 to 56 characters starting with a lowercase letter and ending with a lowercase letter or digit. Only digits, lowercase letters, and hyphens (-) are allowed. |
+   +-----------------+-----------------+-----------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+.. _cce_02_0357__table1312714512517:
+
+.. table:: **Table 30** ExtensionScaleGroupSpec
+
+   +----------------------------------+-----------------+-----------------------------------------------------------------------------------+---------------------------------------------------------------------------------------------------------+
+   | Parameter                        | Mandatory       | Type                                                                              | Description                                                                                             |
+   +==================================+=================+===================================================================================+=========================================================================================================+
+   | flavor                           | No              | String                                                                            | Node flavors.                                                                                           |
+   +----------------------------------+-----------------+-----------------------------------------------------------------------------------+---------------------------------------------------------------------------------------------------------+
+   | az                               | No              | String                                                                            | Details:                                                                                                |
+   |                                  |                 |                                                                                   |                                                                                                         |
+   |                                  |                 |                                                                                   | Node AZ                                                                                                 |
+   |                                  |                 |                                                                                   |                                                                                                         |
+   |                                  |                 |                                                                                   | Default value:                                                                                          |
+   |                                  |                 |                                                                                   |                                                                                                         |
+   |                                  |                 |                                                                                   | If this parameter is not specified or left blank, the default scaling group configurations take effect. |
+   +----------------------------------+-----------------+-----------------------------------------------------------------------------------+---------------------------------------------------------------------------------------------------------+
+   | capacityReservationSpecification | No              | :ref:`CapacityReservationSpecification <cce_02_0357__table17622204275513>` object | Capacity reservation configurations of an extended scaling group                                        |
+   +----------------------------------+-----------------+-----------------------------------------------------------------------------------+---------------------------------------------------------------------------------------------------------+
+   | autoscaling                      | No              | :ref:`ScaleGroupAutoscaling <cce_02_0357__table620635515514>` object              | Auto scaling configurations of an extended scaling group                                                |
+   +----------------------------------+-----------------+-----------------------------------------------------------------------------------+---------------------------------------------------------------------------------------------------------+
+
+.. _cce_02_0357__table17622204275513:
+
+.. table:: **Table 31** CapacityReservationSpecification
+
+   +-----------------+-----------------+-----------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+   | Parameter       | Mandatory       | Type            | Description                                                                                                                                                                  |
+   +=================+=================+=================+==============================================================================================================================================================================+
+   | id              | No              | String          | Details:                                                                                                                                                                     |
+   |                 |                 |                 |                                                                                                                                                                              |
+   |                 |                 |                 | Private pool ID                                                                                                                                                              |
+   |                 |                 |                 |                                                                                                                                                                              |
+   |                 |                 |                 | Constraints:                                                                                                                                                                 |
+   |                 |                 |                 |                                                                                                                                                                              |
+   |                 |                 |                 | This value can be ignored when preference is set to none.                                                                                                                    |
+   +-----------------+-----------------+-----------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+   | preference      | No              | String          | Details:                                                                                                                                                                     |
+   |                 |                 |                 |                                                                                                                                                                              |
+   |                 |                 |                 | Private pool capacity                                                                                                                                                        |
+   |                 |                 |                 |                                                                                                                                                                              |
+   |                 |                 |                 | Constraints:                                                                                                                                                                 |
+   |                 |                 |                 |                                                                                                                                                                              |
+   |                 |                 |                 | If the value is none, the capacity reservation is not specified. If the value is targeted, the capacity reservation is specified. In this case, the ID cannot be left blank. |
+   +-----------------+-----------------+-----------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+.. _cce_02_0357__table620635515514:
+
+.. table:: **Table 32** ScaleGroupAutoscaling
+
+   +-------------------+-----------------+-----------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+   | Parameter         | Mandatory       | Type            | Description                                                                                                                                                                                                                         |
+   +===================+=================+=================+=====================================================================================================================================================================================================================================+
+   | enable            | No              | Boolean         | Details:                                                                                                                                                                                                                            |
+   |                   |                 |                 |                                                                                                                                                                                                                                     |
+   |                   |                 |                 | Whether to enable auto scaling for a scaling group                                                                                                                                                                                  |
+   |                   |                 |                 |                                                                                                                                                                                                                                     |
+   |                   |                 |                 | Options:                                                                                                                                                                                                                            |
+   |                   |                 |                 |                                                                                                                                                                                                                                     |
+   |                   |                 |                 | -  false: Auto scaling is disabled.                                                                                                                                                                                                 |
+   |                   |                 |                 | -  true: Auto scaling is enabled.                                                                                                                                                                                                   |
+   |                   |                 |                 |                                                                                                                                                                                                                                     |
+   |                   |                 |                 | Default value:                                                                                                                                                                                                                      |
+   |                   |                 |                 |                                                                                                                                                                                                                                     |
+   |                   |                 |                 | false                                                                                                                                                                                                                               |
+   +-------------------+-----------------+-----------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+   | extensionPriority | No              | Integer         | Details:                                                                                                                                                                                                                            |
+   |                   |                 |                 |                                                                                                                                                                                                                                     |
+   |                   |                 |                 | Scaling group priority. A larger value indicates a higher priority.                                                                                                                                                                 |
+   |                   |                 |                 |                                                                                                                                                                                                                                     |
+   |                   |                 |                 | Default value:                                                                                                                                                                                                                      |
+   |                   |                 |                 |                                                                                                                                                                                                                                     |
+   |                   |                 |                 | 0                                                                                                                                                                                                                                   |
+   +-------------------+-----------------+-----------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+   | minNodeCount      | No              | Integer         | Details:                                                                                                                                                                                                                            |
+   |                   |                 |                 |                                                                                                                                                                                                                                     |
+   |                   |                 |                 | Minimum number of nodes that can be kept in a scaling group during auto scaling                                                                                                                                                     |
+   |                   |                 |                 |                                                                                                                                                                                                                                     |
+   |                   |                 |                 | Options:                                                                                                                                                                                                                            |
+   |                   |                 |                 |                                                                                                                                                                                                                                     |
+   |                   |                 |                 | Values that are greater than or equal to 0 and cannot be greater than the maximum number of nodes allowed by the cluster specifications                                                                                             |
+   |                   |                 |                 |                                                                                                                                                                                                                                     |
+   |                   |                 |                 | Default value:                                                                                                                                                                                                                      |
+   |                   |                 |                 |                                                                                                                                                                                                                                     |
+   |                   |                 |                 | 0                                                                                                                                                                                                                                   |
+   +-------------------+-----------------+-----------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+   | maxNodeCount      | No              | Integer         | Details:                                                                                                                                                                                                                            |
+   |                   |                 |                 |                                                                                                                                                                                                                                     |
+   |                   |                 |                 | Maximum number of nodes that can be kept in a scaling group during auto scaling                                                                                                                                                     |
+   |                   |                 |                 |                                                                                                                                                                                                                                     |
+   |                   |                 |                 | Options:                                                                                                                                                                                                                            |
+   |                   |                 |                 |                                                                                                                                                                                                                                     |
+   |                   |                 |                 | Values that are greater than or equal to the value of minNodeCount, less than or equal to the maximum number of nodes allowed by the cluster specifications, and less than or equal to the maximum number of nodes in the node pool |
+   |                   |                 |                 |                                                                                                                                                                                                                                     |
+   |                   |                 |                 | Default value:                                                                                                                                                                                                                      |
+   |                   |                 |                 |                                                                                                                                                                                                                                     |
+   |                   |                 |                 | 0                                                                                                                                                                                                                                   |
+   +-------------------+-----------------+-----------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
 **Example response:**
 
 .. code-block::
@@ -806,11 +949,11 @@ Response
 Status Code
 -----------
 
-:ref:`Table 28 <cce_02_0357__zh-cn_topic_0079614900_table46761928>` describes the status code of this API.
+:ref:`Table 33 <cce_02_0357__zh-cn_topic_0079614900_table46761928>` describes the status code of this API.
 
 .. _cce_02_0357__zh-cn_topic_0079614900_table46761928:
 
-.. table:: **Table 28** Status code
+.. table:: **Table 33** Status code
 
    =========== ===========================================================
    Status Code Description
