@@ -173,14 +173,21 @@ Dynamically Mounting an EVS Volume Using kubectl
                 everest.io/disk-volume-type: SAS    # EVS disk type
                 everest.io/crypt-key-id: <your_key_id>    # (Optional) Encryption key ID. Mandatory for an encrypted disk.
 
+
+
                 everest.io/disk-volume-tags: '{"key1":"value1","key2":"value2"}' # (Optional) Custom resource tags
 
                 csi.storage.k8s.io/fstype: xfs    # (Optional) The file system is of the xfs type. If it is left blank, ext4 will be used by default.
 
                 everest.io/disk-iops: '3000'      # (Optional) IOPS of only a GPSSD2 EVS disk
+
                 everest.io/disk-throughput: '125' # (Optional) Throughput of only a GPSSD2 EVS disk
 
+
+
+
                 everest.io/csi.volume-name-prefix: test  # (Optional) Storage volume name prefix of the automatically-created underlying storage
+
 
               labels:
                 failure-domain.beta.kubernetes.io/region: <your_region>   # Region of the node where the application is to be deployed
@@ -243,7 +250,7 @@ Dynamically Mounting an EVS Volume Using kubectl
       |                                          |                       |                                                                                                                                                                                                                                                                                                                     |
       |                                          |                       | The value ranges from 125 MiB/s to 1,000 MiB/s. The maximum value is a quarter of IOPS.                                                                                                                                                                                                                             |
       |                                          |                       |                                                                                                                                                                                                                                                                                                                     |
-      |                                          |                       | If the throughput is greater than 125 MiB/s, extra throughput will be billed. For details, see .                                                                                                                                                                                                                    |
+      |                                          |                       | If the throughput is greater than 125 MiB/s, extra throughput will be billed.                                                                                                                                                                                                                                       |
       +------------------------------------------+-----------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
       | everest.io/crypt-key-id                  | No                    | Mandatory when the EVS disk is encrypted. Enter the encryption key ID selected during EVS disk creation.                                                                                                                                                                                                            |
       |                                          |                       |                                                                                                                                                                                                                                                                                                                     |

@@ -79,6 +79,7 @@ Troubleshooting for Pre-upgrade Check Exceptions
 -  :ref:`Time Zone of Master Nodes <cce_10_0529>`
 -  :ref:`SNATIPRanges <cce_10_0530>`
 -  :ref:`Add-on Configuration Consistency <cce_10_0531>`
+-  :ref:`Control Plane Node IP Change <cce_10_1144>`
 
 .. toctree::
    :maxdepth: 1
@@ -158,3 +159,4 @@ Troubleshooting for Pre-upgrade Check Exceptions
    time_zone_of_master_nodes
    snatipranges
    add-on_configuration_consistency
+   control_plane_node_ip_change

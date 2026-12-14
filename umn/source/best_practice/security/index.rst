@@ -11,7 +11,7 @@ Security
 -  :ref:`Using Containers Securely in a CCE Cluster <cce_bestpractice_0319>`
 -  :ref:`Using Images Securely in a CCE Cluster <cce_bestpractice_10047>`
 -  :ref:`Using Secrets Securely in a CCE Cluster <cce_bestpractice_0320>`
--  :ref:`Using OIDC to Authenticate Workloads in a CCE Cluster <cce_bestpractice_0333>`
+-  :ref:`Using OIDC to Authenticate Workloads in a CCE Cluster (IAM 3.0) <cce_bestpractice_0333>`
 
 .. toctree::
    :maxdepth: 1
@@ -23,4 +23,4 @@ Security
    using_containers_securely_in_a_cce_cluster
    using_images_securely_in_a_cce_cluster
    using_secrets_securely_in_a_cce_cluster
-   using_oidc_to_authenticate_workloads_in_a_cce_cluster
+   using_oidc_to_authenticate_workloads_in_a_cce_cluster_iam_3.0

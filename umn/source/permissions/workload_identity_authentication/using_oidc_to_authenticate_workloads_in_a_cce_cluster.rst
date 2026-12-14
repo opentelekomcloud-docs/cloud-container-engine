@@ -17,21 +17,21 @@ The cluster version must be v1.19.16 or later.
 Procedure
 ---------
 
-#. Obtain the signature public key of the cluster service account token from CCE. For details, see :ref:`Step 1: Obtain the Signature Public Key of the CCE Cluster <cce_10_2188__en-us_topic_0000001352394612_en-us_topic_0000001280331044_section5937204594820>`.
+#. Obtain the signature public key of the cluster service account token from CCE. For details, see :ref:`Step 1: Obtain the Signature Public Key of the CCE Cluster <cce_10_2188__en-us_topic_0000002720707260_en-us_topic_0000002750187601_en-us_topic_0000001280331044_section5937204594820>`.
 
-#. Create an identity provider on IAM. For details, see :ref:`Step 2: Configure an Identity Provider <cce_10_2188__en-us_topic_0000001352394612_en-us_topic_0000001280331044_section18167152865013>`.
+#. Create an identity provider on IAM. For details, see :ref:`Step 2: Configure an Identity Provider <cce_10_2188__en-us_topic_0000002720707260_en-us_topic_0000002750187601_en-us_topic_0000001280331044_section18167152865013>`.
 
-#. Obtain an IAM token from the workload and simulate an IAM user to access a cloud service. For details, see :ref:`Step 3: Use a Workload Identity <cce_10_2188__en-us_topic_0000001352394612_en-us_topic_0000001280331044_section38531454152611>`.
+#. Obtain an IAM token from the workload and simulate an IAM user to access a cloud service. For details, see :ref:`Step 3: Use a Workload Identity <cce_10_2188__en-us_topic_0000002720707260_en-us_topic_0000002750187601_en-us_topic_0000001280331044_section38531454152611>`.
 
    The figure below shows the workflow.
 
 
-   .. figure:: /_static/images/en-us_image_0000002649970284.png
+   .. figure:: /_static/images/en-us_image_0000002720551308.png
       :alt: **Figure 1** Workflow
 
       **Figure 1** Workflow
 
-.. _cce_10_2188__en-us_topic_0000001352394612_en-us_topic_0000001280331044_section5937204594820:
+.. _cce_10_2188__en-us_topic_0000002720707260_en-us_topic_0000002750187601_en-us_topic_0000001280331044_section5937204594820:
 
 Step 1: Obtain the Signature Public Key of the CCE Cluster
 ----------------------------------------------------------
@@ -51,7 +51,7 @@ Step 1: Obtain the Signature Public Key of the CCE Cluster
       # kubectl get --raw /openid/v1/jwks
       {"keys":[{"use":"sig","kty":"RSA","kid":"*****","alg":"RS256","n":"*****","e":"AQAB"}]}
 
-.. _cce_10_2188__en-us_topic_0000001352394612_en-us_topic_0000001280331044_section18167152865013:
+.. _cce_10_2188__en-us_topic_0000002720707260_en-us_topic_0000002750187601_en-us_topic_0000001280331044_section18167152865013:
 
 Step 2: Configure an Identity Provider
 --------------------------------------
@@ -74,7 +74,7 @@ Step 2: Configure an Identity Provider
 
          A client ID cannot contain only digits. If the client ID consists only of digits, enclose it in double quotation marks ("") when editing the YAML file for the workload. For example, if the client ID is **123456789**, it should be entered as **"123456789"** in the YAML file.
 
-   -  **Signing Key**: Enter the JWKS of the CCE cluster obtained in :ref:`Step 1: Obtain the Signature Public Key of the CCE Cluster <cce_10_2188__en-us_topic_0000001352394612_en-us_topic_0000001280331044_section5937204594820>`.
+   -  **Signing Key**: Enter the JWKS of the CCE cluster obtained in :ref:`Step 1: Obtain the Signature Public Key of the CCE Cluster <cce_10_2188__en-us_topic_0000002720707260_en-us_topic_0000002750187601_en-us_topic_0000001280331044_section5937204594820>`.
 
    **Identity Mapping Rules**
 
@@ -113,12 +113,12 @@ Step 2: Configure an Identity Provider
 
 #. Click **OK**.
 
-.. _cce_10_2188__en-us_topic_0000001352394612_en-us_topic_0000001280331044_section38531454152611:
+.. _cce_10_2188__en-us_topic_0000002720707260_en-us_topic_0000002750187601_en-us_topic_0000001280331044_section38531454152611:
 
 Step 3: Use a Workload Identity
 -------------------------------
 
-#. Create a service account. The name must be the value of **ServiceAccountName** set in :ref:`Step 2: Configure an Identity Provider <cce_10_2188__en-us_topic_0000001352394612_en-us_topic_0000001280331044_section18167152865013>`.
+#. Create a service account. The name must be the value of **ServiceAccountName** set in :ref:`Step 2: Configure an Identity Provider <cce_10_2188__en-us_topic_0000002720707260_en-us_topic_0000002750187601_en-us_topic_0000001280331044_section18167152865013>`.
 
    .. code-block::
 
@@ -189,7 +189,7 @@ Step 3: Use a Workload Identity
 
    -  *{{iam endpoint}}* indicates the endpoint of IAM. For details, see `Regions and Endpoints <https://docs.otc.t-systems.com/regions-and-endpoints/index.html>`__.
 
-   -  *workload_identity* is the identity provider name, which is the same as that configured in :ref:`Step 2: Configure an Identity Provider <cce_10_2188__en-us_topic_0000001352394612_en-us_topic_0000001280331044_section18167152865013>`.
+   -  *workload_identity* is the identity provider name, which is the same as that configured in :ref:`Step 2: Configure an Identity Provider <cce_10_2188__en-us_topic_0000002720707260_en-us_topic_0000002750187601_en-us_topic_0000001280331044_section18167152865013>`.
 
    -  **token_body.json** is a local file and its content is as follows:
 

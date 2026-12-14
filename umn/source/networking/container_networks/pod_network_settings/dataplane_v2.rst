@@ -125,7 +125,7 @@ Example custom network components:
       uuid=$(uuidgen)
       kubectl patch deployment -n kube-system cilium-operator --type='json' -p="[{\"op\": \"add\", \"path\": \"/spec/template/metadata/annotations/change-id\", \"value\": \"$uuid\"}]"
 
--  Example 3: To enable Hubble for cilium-agent, create the following native Cilium community ConfigMap. For details about the parameter settings, see :ref:`Deploying Hubble for DataPlane V2 Network Observability <cce_10_1063>`.
+-  Example 3: To enable Hubble for cilium-agent, create the following native Cilium community ConfigMap. For details about the parameter settings, see :ref:`Deploying Hubble for DataPlane V2 Network Observability <cce_10_1063_0>`.
 
    .. code-block::
 

@@ -38,12 +38,12 @@ FAQs
 Can I Add Nodes of Different Flavors to a Node Pool?
 ----------------------------------------------------
 
-Yes. A CCE node pool can manage multiple node flavors. However, before adding a node, ensure its flavor is included in the node pool's flavor list.
+Yes. A CCE node pool supports multiple node flavors. However, before adding a node, ensure its flavor is included in the node pool's flavor list.
 
 How Do I Move a Node Across Clusters?
 -------------------------------------
 
-Cross-cluster node migration is not supported directly. To migrate a node, remove it from the source cluster and add it to the target cluster. Note that this process is subject to specific restrictions and may not be supported in all scenarios, for example, the node flavor may not be available in the target cluster.
+Direct cross-cluster node migration is not supported. To migrate a node, remove it from the source cluster and add it to the target cluster. Note that this process is subject to specific restrictions and may not be supported in all scenarios. For example, the node flavor may not be available in the target cluster.
 
 Always verify node migration in a test environment before performing it in production.
 

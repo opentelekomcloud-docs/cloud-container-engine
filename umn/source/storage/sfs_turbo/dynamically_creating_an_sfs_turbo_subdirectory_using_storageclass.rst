@@ -15,9 +15,9 @@ The CCE Container Storage (Everest) add-on allows you to dynamically create subd
 Notes and Constraints
 ---------------------
 
--  Only clusters of v1.15 or later are supported.
+-  Only clusters v1.15 or later are supported.
 
--  The cluster must use the CCE Container Storage (Everest) add-on of version 1.1.13 or later.
+-  The cluster must use the CCE Container Storage (Everest) add-on v1.1.13 or later.
 
 -  Kata containers are not supported.
 
@@ -32,7 +32,7 @@ Creating an SFS Turbo Volume of the subPath Type
 
 #. Create an SFS Turbo file system in the same VPC and subnet as the cluster.
 
-#. Create a YAML file of a storage class, for example, **sfsturbo-subpath-sc.yaml**.
+#. Create a YAML file of a StorageClass, for example, **sfsturbo-subpath-sc.yaml**.
 
    The following is an example:
 
@@ -42,13 +42,13 @@ Creating an SFS Turbo Volume of the subPath Type
       allowVolumeExpansion: true
       kind: StorageClass
       metadata:
-        name: sfsturbo-subpath-sc # Storage class name
+        name: sfsturbo-subpath-sc # StorageClass name
       mountOptions:  #Mount options
       - lock
       parameters:
         csi.storage.k8s.io/csi-driver-name: sfsturbo.csi.everest.io
         csi.storage.k8s.io/fstype: nfs
-        everest.io/archive-on-delete: "true"
+        everest.io/archive-on-delete: "false"
         everest.io/share-expand-type: bandwidth
         everest.io/share-export-location: 192.168.1.1:/sfsturbo/  # Mount directory configuration
         everest.io/share-source: sfs-turbo
@@ -61,12 +61,12 @@ Creating an SFS Turbo Volume of the subPath Type
 
    Where:
 
-   -  **name**: indicates the name of the storage class.
+   -  **name**: indicates the name of the StorageClass.
    -  **mountOptions**: (Optional) indicates the mount options.
 
       -  In versions later than CCE Container Storage (Everest) 1.1.13 and earlier than 1.2.8, only the **nolock** parameter can be configured. By default, **nolock** is used for the mount operation and does not need to be configured. If **nolock** is set to **false**, the **lock** field is used.
 
-      -  Starting from CCE Container Storage (Everest) 1.2.8, additional mount options are supported. For details, see `Configuring SFS Turbo Mount Options <https://docs.otc.t-systems.com/en-us/usermanual2/cce/cce_10_0337.html>`__. **Do not set nolock to true. Otherwise, mount operations will fail.**
+      -  Starting from CCE Container Storage (Everest) 1.2.8, additional mount options are supported. For details, see `Configuring SFS Turbo Mount Options <https://docs.otc.t-systems.com/en-us/usermanual2/cce/cce_10_0337.html>`__. Do not set nolock to **true**. Otherwise, mount operations will fail.
 
          .. code-block::
 
@@ -78,7 +78,7 @@ Creating an SFS Turbo Volume of the subPath Type
 
    -  **everest.io/volume-as**: This parameter is set to **subpath** to use a subPath volume.
    -  **everest.io/share-expand-type**: (Optional) If the type of an SFS Turbo file system is SFS Turbo Standard - Enhanced or SFS Turbo Performance - Enhanced, set this parameter to **bandwidth**.
-   -  **everest.io/share-export-location**: indicates the mount directory. It consists of the SFS Turbo shared path and subdirectory. You can obtain the shared path on the SFS Turbo console and create the subdirectory by yourself. The PVCs created using the storage class are in this subdirectory.
+   -  **everest.io/share-export-location**: indicates the mount directory. It consists of the SFS Turbo shared path and subdirectory. You can obtain the shared path on the SFS Turbo console and create the subdirectory by yourself. The PVCs created using the StorageClass are in this subdirectory.
    -  **everest.io/share-volume-type**: (Optional) specifies the SFS Turbo file system type. The value can be **STANDARD** or **PERFORMANCE**. For enhanced types, this parameter must be used together with **everest.io/share-expand-type** (whose value should be **bandwidth**).
    -  **everest.io/zone**: (Optional) Set it to the AZ where an SFS Turbo file system is located.
    -  **everest.io/volume-id**: indicates the ID of an SFS Turbo volume. You can obtain the volume ID on the SFS Turbo console.
@@ -103,13 +103,13 @@ Creating an SFS Turbo Volume of the subPath Type
         resources:
           requests:
             storage: 50Gi
-        storageClassName: sfsturbo-subpath-sc  # Storage class name
+        storageClassName: sfsturbo-subpath-sc  # StorageClass name
         volumeMode: Filesystem
 
    Where:
 
    -  **name**: indicates the name of a PVC.
-   -  **storageClassName**: specifies the name of a storage class.
+   -  **storageClassName**: specifies the name of a StorageClass.
    -  **storage**: In a subPath volume, modifying the value of this parameter does not impact the resource capacity of the SFS Turbo file system. A subPath volume is essentially a file path within an SFS Turbo file system. Increasing the capacity of the subPath volume in a PVC does not lead to an increase in the resources of the SFS Turbo file system.
 
       .. note::
@@ -229,7 +229,7 @@ Dynamically Creating a subPath Volume for a StatefulSet
               resources:
                 requests:
                   storage: 10Gi
-              storageClassName: sfsturbo-subpath-sc # Enter the name of a self-managed storage class.
+              storageClassName: sfsturbo-subpath-sc # Enter the name of a self-managed StorageClass.
         serviceName: wwww
         podManagementPolicy: OrderedReady
         updateStrategy:
@@ -242,7 +242,7 @@ Dynamically Creating a subPath Volume for a StatefulSet
    -  **image**: specifies the image used by the workload.
    -  **mountPath**: indicates the mount path of a container. In this example, the volume is mounted to the **/tmp** directory.
    -  **spec.template.spec.containers.volumeMounts.name** and **spec.volumeClaimTemplates.metadata.name**: must be consistent because they have a mapping relationship.
-   -  **storageClassName**: specifies the name of an on-premises storage class.
+   -  **storageClassName**: specifies the name of a self-managed StorageClass.
 
 2. Create the StatefulSet.
 
