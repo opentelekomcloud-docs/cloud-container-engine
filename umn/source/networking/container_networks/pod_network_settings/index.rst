@@ -9,7 +9,7 @@ Pod Network Settings
 -  :ref:`Configuring QoS for a Pod <cce_10_0382>`
 -  :ref:`Configuring Network Policies to Restrict Pod Access <cce_10_0059>`
 -  :ref:`DataPlane V2 <cce_10_0945>`
--  :ref:`Deploying Hubble for DataPlane V2 Network Observability <cce_10_1063>`
+-  :ref:`Deploying Hubble for DataPlane V2 Network Observability <cce_10_1063_0>`
 -  :ref:`Enabling Observability for cilium-agent in a Cluster with DataPlane V2 Enabled <cce_10_1064>`
 
 .. toctree::

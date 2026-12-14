@@ -12,6 +12,7 @@ Managing Node Pools
 -  :ref:`Copying a Node Pool <cce_10_0655>`
 -  :ref:`Synchronizing Node Pools <cce_10_0654>`
 -  :ref:`Upgrading an OS <cce_10_0660>`
+-  :ref:`Node Self-Healing <cce_10_1166>`
 -  :ref:`Migrating a Node <cce_10_0656>`
 -  :ref:`Deleting a Node Pool <cce_10_0657>`
 
@@ -26,5 +27,6 @@ Managing Node Pools
    copying_a_node_pool
    synchronizing_node_pools
    upgrading_an_os
+   node_self-healing
    migrating_a_node
    deleting_a_node_pool

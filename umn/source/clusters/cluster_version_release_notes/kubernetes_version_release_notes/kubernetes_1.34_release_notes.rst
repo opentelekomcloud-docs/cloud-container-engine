@@ -73,7 +73,8 @@ New and Enhanced Features
 
    .. note::
 
-      When you configure resource requests or limits for pods, the CPU and memory information displayed on the console, including requests, limits, and usage, is still calculated based on the container-level values.
+      -  When you configure resource requests or limits for pods, the CPU and memory information displayed on the console, including requests, limits, and usage, is still calculated based on the container-level values.
+      -  If a resource limit is set at the pod level but the request is not, the API server automatically defaults the request value. This defaulting occurs before sidecar injection. After a new container is added via sidecar injection, the API server does not perform defaulting again. As a result, the pod-level resource values may become invalid, causing validation failures that prevent pod creation. To avoid this issue, explicitly set both requests and limits for all resources at the pod level.
 
 .. _cce_bulletin_0108__en-us_topic_0000002486722206_section1898982110241:
 

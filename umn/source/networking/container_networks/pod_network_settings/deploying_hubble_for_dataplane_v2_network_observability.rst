@@ -1,6 +1,6 @@
-:original_name: cce_10_1063.html
+:original_name: cce_10_1063_0.html
 
-.. _cce_10_1063:
+.. _cce_10_1063_0:
 
 Deploying Hubble for DataPlane V2 Network Observability
 =======================================================
@@ -491,7 +491,7 @@ Step 4: Access hubble-ui
 
 Enter the external access address of hubble-ui in the browser, for example, **http://{EIP-of-the-node}:32222**.
 
-.. _cce_10_1063__section558903294616:
+.. _cce_10_1063_0__section558903294616:
 
 Step 5: Install Add-ons
 -----------------------
@@ -549,7 +549,7 @@ The Cilium official website provides a Grafana dashboard for Hubble metrics. Com
 
    .. caution::
 
-      If you have enabled **Interconnect with AOM** when installing the Grafana add-on in :ref:`Step 5: Install Add-ons <cce_10_1063__section558903294616>`, change the value of **datasource** in the **hubble-dashboard.json** file to **prometheus-aom**, and then import the file.
+      If you have enabled **Interconnect with AOM** when installing the Grafana add-on in :ref:`Step 5: Install Add-ons <cce_10_1063_0__section558903294616>`, change the value of **datasource** in the **hubble-dashboard.json** file to **prometheus-aom**, and then import the file.
 
 #. Access the dashboard to view Hubble metrics. For details, see `Hubble Metrics <https://docs.cilium.io/en/v1.19/observability/metrics/#hubble-metrics>`__.
 

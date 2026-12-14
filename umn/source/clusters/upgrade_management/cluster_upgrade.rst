@@ -39,6 +39,7 @@ CCE clusters evolve iteratively based on the community Kubernetes version. A CCE
    v1.32                     v1.33
    v1.33                     v1.34
    v1.34                     v1.35
+   v1.35                     v1.36
    ========================= =========================
 
    .. note::

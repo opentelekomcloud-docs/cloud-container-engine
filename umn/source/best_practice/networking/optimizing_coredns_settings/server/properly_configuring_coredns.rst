@@ -25,37 +25,44 @@ Properly Configuring the Stub Domain for DNS
 
 #. In the navigation pane, choose **Add-ons**. Then, click **Edit** under **CoreDNS**.
 
-#. Add a stub domain in the **Parameters** area. The format is a key-value pair. The key is a DNS suffix domain name, and the value is a DNS IP address or a group of DNS IP addresses, for example, **consul.local -- 10.150.0.1**.
+#. Modify add-on **Parameters**.
 
-   If you edit the configuration using the Corefile view, the Corefile content is shown below:
+   **Corefile view not enabled**
 
-   .. code-block::
+   a. Locate **Stub Domain** and click **Add**.
+   b. Enter a stub domain as a key-value pair. The key is a DNS suffix (domain name), and the value is a DNS IP address or a group of DNS IP addresses, for example, **consul.local --10.150.0.1**.
 
-      .:5353 {
-          bind {$POD_IP}
-          cache 30 {
-              servfail 5s
-          }
-          errors
-          health {$POD_IP}:8080
-          kubernetes cluster.local in-addr.arpa ip6.arpa {
-              pods insecure
-              fallthrough in-addr.arpa ip6.arpa
-          }
-          loadbalance round_robin
-          prometheus {$POD_IP}:9153
-          forward . /etc/resolv.conf {
-              policy random
-          }
-          reload
-          ready {$POD_IP}:8081
-      }
-      consul.local:5353 {
-          bind {$POD_IP}
-          errors
-          cache 30
-          forward . 10.150.0.1
-      }
+   **Corefile view enabled**
+
+   -  If you edit the configuration using the Corefile view, the Corefile content is shown below:
+
+      .. code-block::
+
+         .:5353 {
+             bind {$POD_IP}
+             cache 30 {
+                 servfail 5s
+             }
+             errors
+             health {$POD_IP}:8080
+             kubernetes cluster.local in-addr.arpa ip6.arpa {
+                 pods insecure
+                 fallthrough in-addr.arpa ip6.arpa
+             }
+             loadbalance round_robin
+             prometheus {$POD_IP}:9153
+             forward . /etc/resolv.conf {
+                 policy random
+             }
+             reload
+             ready {$POD_IP}:8081
+         }
+         consul.local:5353 {
+             bind {$POD_IP}
+             errors
+             cache 30
+             forward . 10.150.0.1
+         }
 
 #. Click **Next**. After the upgrade check is complete, click **OK**.
 
@@ -70,46 +77,52 @@ To specify hosts for a specific domain name, you can use the hosts add-on. An ex
 
 #. In the navigation pane, choose **Add-ons**. Then, click **Edit** under **CoreDNS**.
 
-#. Edit extended parameters in **Parameters** and add the following content to the **plugins** field: For example, specify the IP address 192.168.1.1 for www.example.com. For more details, see `hosts <https://coredns.io/plugins/hosts/>`__.
+#. Modify add-on **Parameters**.
 
-   .. code-block::
+   **Corefile view not enabled**
 
-      {
-        "configBlock": "192.168.1.1 www.example.com\nfallthrough",
-        "name": "hosts"
-      }
+   a. Find **Extended Parameter Settings** and click to expand.
 
-   .. important::
+   b. Add the content below to the **plugins** field. For example, specify the IP address 192.168.1.1 for www.example.com. For more details, see `hosts <https://coredns.io/plugins/hosts/>`__.
 
-      The **fallthrough** field must be configured. **fallthrough** indicates that when the domain name to be resolved cannot be found in the hosts file, the resolution task is transferred to the next add-on of CoreDNS. If **fallthrough** is not specified, the task ends and the domain name resolution stops. As a result, the domain name resolution in the cluster fails.
+      .. code-block::
 
-      For details about how to configure the hosts file, visit https://coredns.io/plugins/hosts/.
+         {
+           "configBlock": "192.168.1.1 www.example.com\nfallthrough",
+           "name": "hosts"
+         }
 
-   If you edit the configuration using the Corefile view, the Corefile content is shown below:
+      .. important::
 
-   .. code-block::
+         The **fallthrough** field must be configured. When the domain name to be resolved is not found in the hosts file, **fallthrough** transfers the resolution task to the next CoreDNS plugin. If **fallthrough** is not specified, the resolution task ends and the domain name resolution fails.
 
-      .:5353 {
-          bind {$POD_IP}
-          hosts {
-            192.168.1.1 www.example.com
-            fallthrough
-          }
-          cache 30
-          errors
-          health {$POD_IP}:8080
-          kubernetes cluster.local in-addr.arpa ip6.arpa {
-              pods insecure
-              fallthrough in-addr.arpa ip6.arpa
-          }
-          loadbalance round_robin
-          prometheus {$POD_IP}:9153
-          forward . /etc/resolv.conf {
-              policy random
-          }
-          reload
-          ready {$POD_IP}:8081
-      }
+   **Corefile view enabled**
+
+   -  If you edit the configuration using the Corefile view, the Corefile content is shown below:
+
+      .. code-block::
+
+         .:5353 {
+             bind {$POD_IP}
+             hosts {
+               192.168.1.1 www.example.com
+               fallthrough
+             }
+             cache 30
+             errors
+             health {$POD_IP}:8080
+             kubernetes cluster.local in-addr.arpa ip6.arpa {
+                 pods insecure
+                 fallthrough in-addr.arpa ip6.arpa
+             }
+             loadbalance round_robin
+             prometheus {$POD_IP}:9153
+             forward . /etc/resolv.conf {
+                 policy random
+             }
+             reload
+             ready {$POD_IP}:8081
+         }
 
 #. Click **Next**. After the upgrade check is complete, click **OK**.
 

@@ -7,6 +7,8 @@ Kubernetes
 
 Typical native configuration items are provided. You can configure native community management components such as kube-apiserver and kube-controller for the best cloud native experience.
 
+.. _cce_10_0787__section876712013215:
+
 API Server Settings (kube-apiserver)
 ------------------------------------
 

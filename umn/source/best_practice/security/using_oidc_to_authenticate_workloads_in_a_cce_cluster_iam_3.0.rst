@@ -2,15 +2,19 @@
 
 .. _cce_bestpractice_0333:
 
-Using OIDC to Authenticate Workloads in a CCE Cluster
-=====================================================
+Using OIDC to Authenticate Workloads in a CCE Cluster (IAM 3.0)
+===============================================================
 
 Workload identities enable workloads within a cluster to act as IAM users, granting them access to cloud services without the need for an IAM account's AK/SK. This helps minimize security risks.
 
 This section describes how to use workload identities in a CCE cluster.
 
-Notes and Constraints
----------------------
+.. caution::
+
+   This solution is only suitable for scenarios where CCE is interconnected with IAM 3.0.
+
+Constraints
+-----------
 
 The cluster version must be v1.19.16 or later.
 
@@ -80,36 +84,50 @@ Step 2: Configure an Identity Provider
 
    An identity mapping rule maps the service account of a workload to an IAM user.
 
-   For example, create a service account named **oidc-token** in the **default** namespace of the cluster and map it to the **demo** user group. If you use the identity provider ID to access cloud services, you have the permissions of the **demo** user group. The attribute must be **sub**. The value is in the format of **system:serviceaccount:Namespace:ServiceAccountName**.
+   -  Method 1: Click **Create Rule**. Enter a username, select a user group, and associate the user group with the **demo** user group. If you use the identity provider ID to access cloud services, you have the permissions of the **demo** user group. The attribute must be **sub**. The value is in the format of **system:serviceaccount:Namespace:ServiceAccountName**. Click **OK**.
 
-   Rules are in the JSON format as follows:
+   -  Method 2: Click **Edit Rule** and edit the rule in JSON format. After editing the rule, click **OK**. The following is an example:
 
-   .. code-block::
+      .. code-block::
 
-      [
-          {
-              "local": [
-                  {
-                      "user": {
-                          "name": "test"
-                      }
-                  },
-                  {
-                      "group": {
-                          "name": "demo"
-                      }
-                  }
-              ],
-              "remote": [
-                  {
-                      "type": "sub",
-                      "any_one_of": [
-                          "system:serviceaccount:default:oidc-token"
-                      ]
-                  }
-              ]
-          }
-      ]
+         [
+             {
+                 "remote": [
+                     {
+                         "type": "sub"
+                     }
+                 ],
+                 "local": [
+                     {
+                         "user": {
+                             "name": "FederationUser"
+                         }
+                     }
+                 ]
+             },
+             {
+                 "local": [
+                     {
+                         "user": {
+                             "name": "test"
+                         }
+                     },
+                     {
+                         "group": {
+                             "name": "demo"
+                         }
+                     }
+                 ],
+                 "remote": [
+                     {
+                         "type": "sub",
+                         "any_one_of": [
+                             "system:serviceaccount:default:oidc-token"
+                         ]
+                     }
+                 ]
+             }
+         ]
 
 #. Click **OK**.
 
@@ -120,53 +138,67 @@ Step 3: Use a Workload Identity
 
 #. Create a service account. The name must be the value of **ServiceAccountName** set in :ref:`Step 2: Configure an Identity Provider <cce_bestpractice_0333__en-us_topic_0000001280331044_section18167152865013>`.
 
-   .. code-block::
+   a. Create the **sa.yaml** file. The file content is as follows:
 
-      apiVersion: v1
-      kind: ServiceAccount
-      metadata:
-        name: oidc-token
+      .. code-block::
+
+         apiVersion: v1
+         kind: ServiceAccount
+         metadata:
+           name: oidc-token # Name of the service account
+
+   b. Run the following command to create the service account:
+
+      .. code-block::
+
+         kubectl apply -f sa.yaml
 
 #. Mount the service account token to the workload and obtain the OIDC token file.
 
-   An example is as follows:
+   a. Create the **deployment.yaml** file. The file content is as follows:
 
-   .. code-block::
+      .. code-block::
 
-      apiVersion: apps/v1
-      kind: Deployment
-      metadata:
-        name: nginx
-      spec:
-        replicas: 1
-        selector:
-          matchLabels:
-            app: nginx
-            version: v1
-        template:
-          metadata:
-            labels:
-              app: nginx
-              version: v1
-          spec:
-            containers:
-            - name: container-1
-              image: nginx:latest
-              volumeMounts:
-              - mountPath: "/var/run/secrets/tokens"     # Mount the Kubernetes-generated service account token to /var/run/secrets/tokens/oidc-token.
-                name: oidc-token
-            imagePullSecrets:
-            - name: default-secret
-            serviceAccountName: oidc-token      # Name of the created service account
-            volumes:
-            - name: oidc-token
-              projected:
-                defaultMode: 420
-                sources:
-                - serviceAccountToken:
-                    audience: client_id   # Must be the client ID of the identity provider.
-                    expirationSeconds: 7200       # Expiration time
-                    path: oidc-token              # Path name. You can change it as needed.
+         apiVersion: apps/v1
+         kind: Deployment
+         metadata:
+           name: nginx
+         spec:
+           replicas: 1
+           selector:
+             matchLabels:
+               app: nginx
+               version: v1
+           template:
+             metadata:
+               labels:
+                 app: nginx
+                 version: v1
+             spec:
+               containers:
+               - name: container-1
+                 image: nginx:latest
+                 volumeMounts:
+                 - mountPath: "/var/run/secrets/tokens"     # Mount the Kubernetes-generated service account token to /var/run/secrets/tokens/oidc-token.
+                   name: oidc-token
+               imagePullSecrets:
+               - name: default-secret
+               serviceAccountName: oidc-token      # Name of the created service account
+               volumes:
+               - name: oidc-token
+                 projected:
+                   defaultMode: 420
+                   sources:
+                   - serviceAccountToken:
+                       audience: client_id   # Must be the client ID of the identity provider.
+                       expirationSeconds: 7200       # Expiration time
+                       path: oidc-token              # Path name. You can change it as needed.
+
+   b. Run the following command to create the workload:
+
+      .. code-block::
+
+         kubectl apply -f deployment.yaml
 
 #. After the creation is complete, log in to the container. The content of the **/var/run/secrets/tokens/oidc-token** file is the service account token generated by Kubernetes.
 
