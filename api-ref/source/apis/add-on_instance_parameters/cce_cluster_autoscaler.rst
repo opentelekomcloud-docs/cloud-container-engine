@@ -120,7 +120,7 @@ Add-on Parameters
 
 .. _cce_02_0411__en-us_topic_0000001788047462_table31791231173618:
 
-.. table:: **Table 6** nodeMatchExpresssion node affinity
+.. table:: **Table 6** nodeMatchExpression node affinity
 
    ========= ========= ============ ==================
    Parameter Mandatory Type         Description
@@ -136,67 +136,67 @@ Example Request
 .. code-block::
 
    {
-       "kind": "Addon",
-       "apiVersion": "v3",
-       "metadata": {
-           "annotations": {
-               "addon.install/type": "install"
-           }
-       },
-       "spec": {
-           "clusterID": "2292498e-*******-0255ac1001ba",
-           "version": "1.23.116",
-           "addonTemplateName": "autoscaler",
-           "values": {
+    "kind": "Addon",
+    "apiVersion": "v3",
+    "metadata": {
+     "annotations": {
+      "addon.install/type": "install"
+     }
+    },
+    "spec": {
+     "clusterID": "2292498e-*******-0255ac1001ba",
+     "version": "1.23.116",
+     "addonTemplateName": "autoscaler",
+     "values": {
                            "basic": {
-                   "basickey":"val"
-               },
-               "flavor": {
-                   "replicas": 2,
-                   "resources": [{
-                       "limitsCpu": "1000m",
-                       "limitsMem": "1000Mi",
-                       "name": "autoscaler",
-                       "requestsCpu": "1000m",
-                       "requestsMem": "1000Mi"
-                   }]
-               },
-               "custom": {
-                   "cluster_id": "2292498e-*******-0255ac1001ba",
-                   "coresTotal": 32000,
-                   "ignoreDaemonSetsUtilization": false,
-                   "logLevel": 4,
-                   "maxEmptyBulkDeleteFlag": 10,
-                   "maxNodeProvisionTime": 15,
-                   "maxNodesTotal": 1000,
-                   "memoryTotal": 128000,
-                   "multiAZBalance": false,
-                   "multiAZEnabled": false,
-                   "node_match_expressions": [],
-                   "scaleDownDelayAfterAdd": 10,
-                   "scaleDownDelayAfterDelete": 10,
-                   "scaleDownDelayAfterFailure": 3,
-                   "scaleDownEnabled": false,
-                   "scaleDownUnneededTime": 10,
-                   "scaleDownUtilizationThreshold": 0.5,
-                   "scaleUpUnscheduledPodEnabled": true,
-                   "scaleUpUtilizationEnabled": true,
-                   "skipNodesWithCustomControllerPods": true,
-                   "tenant_id": "*****************",
-                   "tolerations": [{
-                       "key": "node.kubernetes.io/not-ready",
-                       "operator": "Exists",
-                       "effect": "NoExecute",
-                       "tolerationSeconds": 60
-                   },
-                   {
-                       "key": "node.kubernetes.io/unreachable",
-                       "operator": "Exists",
-                       "effect": "NoExecute",
-                       "tolerationSeconds": 60
-                   }],
-                   "unremovableNodeRecheckTimeout": 5
-               }
-           }
-       }
+       "basickey":"val"
+      },
+      "flavor": {
+       "replicas": 2,
+       "resources": [{
+        "limitsCpu": "1000m",
+        "limitsMem": "1000Mi",
+        "name": "autoscaler",
+        "requestsCpu": "1000m",
+        "requestsMem": "1000Mi"
+       }]
+      },
+      "custom": {
+       "cluster_id": "2292498e-*******-0255ac1001ba",
+       "coresTotal": 32000,
+       "ignoreDaemonSetsUtilization": false,
+       "logLevel": 4,
+       "maxEmptyBulkDeleteFlag": 10,
+       "maxNodeProvisionTime": 15,
+       "maxNodesTotal": 1000,
+       "memoryTotal": 128000,
+       "multiAZBalance": false,
+       "multiAZEnabled": false,
+       "node_match_expressions": [],
+       "scaleDownDelayAfterAdd": 10,
+       "scaleDownDelayAfterDelete": 10,
+       "scaleDownDelayAfterFailure": 3,
+       "scaleDownEnabled": false,
+       "scaleDownUnneededTime": 10,
+       "scaleDownUtilizationThreshold": 0.5,
+       "scaleUpUnscheduledPodEnabled": true,
+       "scaleUpUtilizationEnabled": true,
+       "skipNodesWithCustomControllerPods": true,
+       "tenant_id": "*****************",
+       "tolerations": [{
+        "key": "node.kubernetes.io/not-ready",
+        "operator": "Exists",
+        "effect": "NoExecute",
+        "tolerationSeconds": 60
+       },
+       {
+        "key": "node.kubernetes.io/unreachable",
+        "operator": "Exists",
+        "effect": "NoExecute",
+        "tolerationSeconds": 60
+       }],
+       "unremovableNodeRecheckTimeout": 5
+      }
+     }
+    }
    }
